@@ -1,0 +1,993 @@
+:root{
+    --blue:#2563eb;
+    --purple:#8b5cf6;
+    --pink:#ec4899;
+    --orange:#f97316;
+    --green:#22c55e;
+    --yellow:#facc15;
+    --red:#ef4444;
+}/* ======================================================
+   PRODUCT SENTIMENT ANALYZER
+   FINAL PREMIUM UI
+====================================================== */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:"Segoe UI", sans-serif;
+
+    /* 🌈 FULL COLOR BACKGROUND (NOT WHITE ANYMORE) */
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b,
+        #312e81,
+        #0ea5e9,
+        #f472b6
+    );
+
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+
+    color:white; /* IMPORTANT so text is visible */
+}
+/* Scrollbar */
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#edf2ff;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:linear-gradient(#3b82f6,#8b5cf6,#ec4899);
+
+border-radius:20px;
+
+}
+
+/* ===================================
+            NAVBAR
+=================================== */
+
+.navbar{
+
+width:100%;
+
+height:80px;
+
+padding:0 7%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+position:relative;
+
+z-index:100;
+
+}
+
+.logo{
+
+font-size:30px;
+
+font-weight:800;
+
+background:linear-gradient(90deg,#2563eb,#8b5cf6,#ec4899);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+cursor:pointer;
+
+}
+
+.navLinks{
+
+display:flex;
+
+list-style:none;
+
+gap:22px;
+
+}
+
+.navLinks a{
+
+text-decoration:none;
+
+font-size:17px;
+
+font-weight:600;
+
+padding:12px 24px;
+
+border-radius:14px;
+
+color:#333;
+
+transition:.35s;
+
+}
+
+.navLinks a:hover{
+
+transform:translateY(-4px);
+
+background:rgba(255,255,255,.35);
+
+backdrop-filter:blur(15px);
+
+box-shadow:0 10px 25px rgba(0,0,0,.10);
+
+}
+
+.activeNav{
+
+background:linear-gradient(135deg,#2563eb,#8b5cf6,#ec4899);
+
+color:white !important;
+
+box-shadow:0 10px 25px rgba(139,92,246,.30);
+
+}
+
+/* ===================================
+            GLASS CARD
+=================================== */
+
+.glass{
+
+background:rgba(255,255,255,.28);
+
+backdrop-filter:blur(25px);
+
+-webkit-backdrop-filter:blur(25px);
+
+border:1px solid rgba(255,255,255,.45);
+
+border-radius:24px;
+
+box-shadow:
+
+0 10px 35px rgba(31,38,135,.10),
+
+inset 0 1px 1px rgba(255,255,255,.45);
+
+transition:.35s;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.glass::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-120%;
+
+width:50%;
+
+height:100%;
+
+background:linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.5),
+
+transparent);
+
+transition:.8s;
+
+}
+
+.glass:hover::before{
+
+left:140%;
+
+}
+
+.glass:hover{
+
+transform:translateY(-8px);
+
+box-shadow:
+
+0 20px 50px rgba(124,58,237,.18);
+
+}
+/* ===================================
+            HERO SECTION
+=================================== */
+
+.hero{
+    width:100%;
+    min-height:85vh;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:60px 7%;
+    gap:40px;
+}
+
+.heroContent{
+    flex:1;
+}
+
+.heroContent h1{
+    font-size:60px;
+    font-weight:800;
+    line-height:1.1;
+
+    background:linear-gradient(90deg,#2563eb,#8b5cf6,#ec4899,#f97316);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.heroContent p{
+    font-size:20px;
+    margin-top:20px;
+    color:#555;
+    line-height:1.7;
+}
+
+/* Floating animation image */
+.heroImage{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.heroImage img{
+    width:90%;
+    max-width:520px;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-20px);}
+    100%{transform:translateY(0px);}
+}
+
+/* ===================================
+            SEARCH BAR
+=================================== */
+
+.searchBox{
+    margin-top:30px;
+    display:flex;
+    gap:10px;
+}
+
+.searchInput{
+    flex:1;
+    padding:18px 20px;
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,.4);
+    background:rgba(255,255,255,.25);
+
+    backdrop-filter:blur(20px);
+
+    font-size:16px;
+
+    transition: all .3s ease;
+}
+
+/* 🔥 FIXED HOVER */
+.searchInput:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 30px rgba(139,92,246,.25);
+    border:1px solid rgba(139,92,246,.6);
+}
+
+/* 🔥 FIXED FOCUS (when clicked or typing) */
+.searchInput:focus{
+    outline:none;
+    transform:scale(1.05);
+    border:1px solid #8b5cf6;
+    box-shadow:0 0 0 5px rgba(139,92,246,.25);
+}
+/* ===================================
+            BUTTONS
+=================================== */
+
+.searchButton{
+    padding:18px 26px;
+    border:none;
+    border-radius:16px;
+
+    font-weight:600;
+    font-size:16px;
+
+    cursor:pointer;
+
+  .searchButton{
+    background:linear-gradient(
+        135deg,
+        var(--blue),
+        var(--purple),
+        var(--pink),
+        var(--orange)
+    );
+
+    color:white;
+}
+
+    transition:.3s;
+}
+
+.searchButton:hover{
+    transform:translateY(-4px) scale(1.05);
+    box-shadow:0 15px 35px rgba(139,92,246,.25);
+}
+
+/* ===================================
+        FEATURE CARDS (HOME)
+=================================== */
+
+.featureGrid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+
+    margin-top:30px;
+    padding:0 8%;
+}
+
+.featureCard{
+    padding:25px;
+    border-radius:18px;
+
+    background:rgba(255,255,255,.10);
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+
+    color:white;
+}
+.featureCard:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 20px 50px rgba(0,0,0,.12);
+}
+
+.featureCard h3{
+    margin:0;
+    font-size:18px;
+}
+
+.featureCard p{
+    margin:0;
+    font-size:14px;
+    color:rgba(255,255,255,.85);
+}
+
+.featureCard:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 20px 50px rgba(0,0,0,.12);
+}
+
+/* ===================================
+        DASHBOARD CONTAINER
+=================================== */
+
+.dashboardContainer{
+    width:100%;
+    padding:40px 7%;
+}
+
+/* Title */
+.dashboardTitle{
+    font-size:42px;
+    font-weight:800;
+
+    background:linear-gradient(
+        90deg,
+        var(--blue),
+        var(--purple),
+        var(--pink),
+        var(--orange)
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* ===================================
+        PRODUCT HEADER
+=================================== */
+
+.productHeader{
+    display:flex;
+    justify-content:space-between;
+    gap:25px;
+
+    padding:25px;
+    border-radius:25px;
+
+    background:rgba(255,255,255,.25);
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.4);
+
+    transition:.3s;
+}
+
+.productHeader:hover{
+    transform:translateY(-6px);
+}
+
+/* LEFT SIDE */
+.productLeft{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.productImage{
+    width:90px;
+    height:90px;
+
+    border-radius:20px;
+
+   .productImage{
+    background:linear-gradient(
+        135deg,
+        var(--blue),
+        var(--purple),
+        var(--pink)
+    );
+}
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:40px;
+}
+
+/* TEXT */
+.productLeft h1{
+    font-size:28px;
+    font-weight:700;
+}
+
+.productLeft p{
+    color:#666;
+}
+
+/* STAR RATING */
+.rating{
+    margin-top:8px;
+    color:#f59e0b;
+}
+
+/* ===================================
+        RATING DISTRIBUTION
+=================================== */
+
+.productRight{
+    width:320px;
+}
+
+.reviewCount{
+    font-size:12px;
+    color:#666;
+    margin-bottom:10px;
+}
+
+.barRow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:8px;
+}
+
+.bar{
+    flex:1;
+    height:10px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    border-radius:20px;
+}
+
+.five{width:70%; background:#22c55e;}
+.four{width:20%; background:#84cc16;}
+.three{width:6%; background:#facc15;}
+.two{width:3%; background:#f97316;}
+.one{width:1%; background:#ef4444;}
+
+.barRow span{
+    font-size:12px;
+    width:35px;
+}
+
+/* ===================================
+        ANALYTICS GRID
+=================================== */
+
+.analyticsGrid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    margin-top:60px;
+    align-items:stretch;
+}
+
+/* CHART */
+.chartSection{
+    flex:1.2;
+}
+
+.chartCard{
+    height:500px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;   /* IMPORTANT */
+    padding:20px;
+
+    position:relative;
+}
+
+/* AI SUMMARY */
+.summarySection{
+    flex:1;
+}
+
+.summaryCard{
+    height:500px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    padding:30px;
+
+    overflow:hidden; /* IMPORTANT */
+
+    position:relative;
+}
+
+/* ===================================
+        STATS
+=================================== */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-top:35px;
+}
+.statCard:nth-child(1){
+    border-top:5px solid var(--green);
+}
+
+.statCard:nth-child(2){
+    border-top:5px solid var(--yellow);
+}
+
+.statCard:nth-child(3){
+    border-top:5px solid var(--red);
+}
+
+.statCard:nth-child(4){
+    border-top:5px solid var(--purple);
+}
+
+.statCard{
+    padding:25px;
+    border-radius:25px;
+
+    background:rgba(255,255,255,.25);
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.4);
+
+    text-align:center;
+
+    transition:.3s;
+}
+
+.statCard:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+
+.statCard h2{
+    font-size:32px;
+}
+/* ===================================
+        REVIEWS SECTION
+=================================== */
+
+.reviewsSection{
+    margin-top:50px;
+}
+
+.reviewsSection h2{
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+/* REVIEW CARD */
+.reviewCard{
+    background:rgba(255,255,255,.10);
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    border-radius:18px;
+
+    padding:20px 22px;
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+
+    color:white;
+
+    margin-bottom:18px;
+}
+
+.reviewCard:hover{
+    transform:translateY(-6px) scale(1.02);
+}
+
+/* REVIEW TEXT */
+.reviewCard p{
+    margin:0;
+    font-size:15px;
+    line-height:1.6;
+    color:rgba(255,255,255,.90);
+}
+
+/* STARS BELOW TEXT */
+.starsBelow{
+    display:flex;
+    align-items:center;
+
+    font-size:16px;
+    color:#facc15;
+
+    letter-spacing:2px;
+
+    margin-top:4px;
+}
+
+/* ===================================
+        LOADING SCREEN
+=================================== */
+
+.loadingScreen{
+    height:80vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    gap:15px;
+}
+
+.spinner{
+    width:80px;
+    height:80px;
+
+    border-radius:50%;
+
+    border:6px solid rgba(255,255,255,.4);
+    border-top:6px solid #8b5cf6;
+
+    animation:spin 1s linear infinite;
+    box-shadow:0 0 25px rgba(139,92,246,.3);
+}
+
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+.loadingScreen h2{
+    font-size:22px;
+    font-weight:700;
+    color:#333;
+}
+
+.loadingScreen p{
+    color:#666;
+}
+
+/* ===================================
+        GLOBAL ANIMATIONS
+=================================== */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Apply fade animation globally */
+.dashboardContainer,
+.hero,
+.stats,
+.productHeader,
+.reviewCard,
+.chartCard,
+.summaryCard{
+    animation:fadeUp .6s ease;
+}
+
+/* ===================================
+        RESPONSIVE DESIGN
+=================================== */
+
+@media (max-width: 900px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.analyticsGrid{
+    display:flex;
+    gap:40px;
+    margin-top:50px;
+    align-items:stretch;
+}
+
+.productHeader{
+    flex-direction:column;
+}
+
+.productRight{
+    width:100%;
+}
+
+.navLinks{
+    display:none;
+}
+}
+/* ===================================
+        FINAL NAVBAR FIX
+=================================== */
+
+.navbar{
+    position:sticky;
+    top:0;
+
+    z-index:999;
+
+    background:rgba(255,255,255,.25);
+    backdrop-filter:blur(25px);
+
+    border-bottom:1px solid rgba(255,255,255,.3);
+}
+
+/* NAV LINKS FIX */
+.navLinks a{
+    color:#333;
+    font-weight:600;
+    transition:.3s;
+}
+
+.navLinks a:hover{
+    color:#8b5cf6;
+    transform:translateY(-2px);
+}
+
+/* ACTIVE STATE FIX */
+.activeNav{
+    background:linear-gradient(135deg,#2563eb,#8b5cf6,#ec4899);
+    color:white !important;
+    padding:10px 18px;
+    border-radius:14px;
+}
+
+/* ===================================
+        FIX OVERFLOW ISSUES
+=================================== */
+
+*{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+/* Prevent layout collapse */
+.dashboardContainer,
+.hero,
+.stats,
+.analyticsGrid{
+    width:100%;
+}
+
+/* ===================================
+        FINAL HOVER SYSTEM
+=================================== */
+
+.statCard,
+.reviewCard,
+.summaryCard,
+.chartCard,
+.productHeader{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(25px);
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.glass:hover,
+.statCard:hover,
+.reviewCard:hover,
+.chartCard:hover,
+.summaryCard:hover,
+.productHeader:hover{
+    transform:translateY(-8px);  /* ❌ REMOVE scale completely */
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+/* ===================================
+        SMALL POLISH FIXES
+=================================== */
+
+h1,h2,h3{
+    letter-spacing:.3px;
+}
+
+p{
+    line-height:1.6;
+}
+
+/* Ensure charts are visible properly */
+.chartCard canvas{
+    max-width:100% !important;
+}
+
+/* Fix accidental spacing issues */
+.reviewCard,
+.statCard,
+.summaryCard{
+    word-break:break-word;
+}
+.hideNav{
+    transform:translateY(-100%);
+    transition:.4s ease;
+}
+.dashboardContainer{
+    padding:60px 8%;
+}
+
+.reviewsSection{
+    margin-top:70px;
+}
+
+.stats{
+    margin-top:60px;
+}
+.summaryCard{
+    height:500px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:30px;
+}
+.navLinks{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.navItem{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    padding:10px 16px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+/* 🔥 ACTIVE PAGE HIGHLIGHT */
+.activeNav{
+    background:linear-gradient(135deg,#2563eb,#8b5cf6,#ec4899);
+    color:white !important;
+
+    box-shadow:0 10px 25px rgba(139,92,246,.3);
+}
+
+/* hover effect */
+.navItem:hover{
+    color:#8b5cf6;
+    transform:translateY(-2px);
+}
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+
+    z-index:999;
+
+    transition:0.4s ease;
+}
+
+/* 🔥 HIDE ON SCROLL DOWN */
+.hideNavbar{
+    transform:translateY(-100%);
+    opacity:0;
+}
+
+/* make space so content doesn't jump */
+body{
+    padding-top:80px;
+}
+.dashboardContainer,
+.hero,
+.container{
+    background:transparent !important;
+}
+.sectionTitle{
+    text-align:center;
+    font-size:32px;
+    font-weight:700;
+
+    margin-top:60px;
+    margin-bottom:30px;
+
+    background:linear-gradient(90deg,#22c55e,#3b82f6,#8b5cf6,#ec4899);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
